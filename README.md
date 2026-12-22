@@ -33,6 +33,7 @@ Add this line to your application's Gemfile:
 ```ruby
 gem 'lucasuite'
 gem 'mail'         # If you don't use mail functionality, you can remove this line.
+gem 'sghtmltopdf'  # If you don't use PDF functionality, you can remove this line.
 # gem 'lucaterm'   # If you need TUI client, enable this line.
 ```
 

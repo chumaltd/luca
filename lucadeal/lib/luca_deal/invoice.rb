@@ -48,15 +48,23 @@ module LucaDeal
         dat = self.class.find(id)
         @company = set_company
         invoice_vars(dat, params[:sample])
-        File.open(attachment_name(dat, filetype), 'w') do |f|
-          f.puts render_invoice(filetype)
+        if filetype == :pdf
+          File.binwrite(attachment_name(dat, filetype), render_invoice(filetype))
+        else
+          File.open(attachment_name(dat, filetype), 'w') do |f|
+            f.puts render_invoice(filetype)
+          end
         end
       else
         self.class.asof(@date.year, @date.month) do |dat, _|
           @company = set_company
           invoice_vars(dat, params[:sample])
-          File.open(attachment_name(dat, filetype), 'w') do |f|
-            f.puts render_invoice(filetype)
+          if filetype == :pdf
+            File.binwrite(attachment_name(dat, filetype), render_invoice(filetype))
+          else
+            File.open(attachment_name(dat, filetype), 'w') do |f|
+              f.puts render_invoice(filetype)
+            end
           end
         end
       end
