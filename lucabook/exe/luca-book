@@ -31,6 +31,9 @@ class LucaCmd
         else
           render(LucaBook::List.term(*parse_range_args(args, params), code: params['code'], recursive: params[:recursive]).list_by_code(params[:recursive]), params)
         end
+      elsif params['render'] == :pdf
+        $stdout.binmode
+        $stdout.write LucaBook::List.term(*args).render_html(:pdf)
       elsif params['render']
         puts LucaBook::List.term(*args).render_html(params['render'])
       else
