@@ -5,7 +5,7 @@
 ![license](https://img.shields.io/github/license/chumaltd/luca)
 
 LucaSalary is Abstraction framework coworking with each country module. As income tax differs in each county, most of implementation need to be developed separately.  
-At this time, [Japan module](https://github.com/chumaltd/luca-salary-jp) is under development as a practical reference.
+At this time, [Japan module](https://github.com/chumaltd/luca-jp) is under development as a practical reference.
 
 ## Usage
 
